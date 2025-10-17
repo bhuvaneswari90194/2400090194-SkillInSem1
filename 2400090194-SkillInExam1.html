@@ -1,0 +1,66 @@
+import React, { useState } from "react";
+
+const ProductList = () => {
+  // Predefined array of products
+  const products = [
+    { name: "Notebook", price: 50, category: "Stationery" },
+    { name: "Pen", price: 10, category: "Stationery" },
+    { name: "School Bag", price: 500, category: "Bags" },
+    { name: "Laptop", price: 55000, category: "Electronics" },
+    { name: "Headphones", price: 2000, category: "Electronics" },
+  ];
+
+  // State for selected category
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  // Filter products based on selected category
+  const filteredProducts =
+    selectedCategory === "All"
+      ? products
+      : products.filter((item) => item.category === selectedCategory);
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <h2>🛒 Product List</h2>
+
+      {/* Category Filter */}
+      <label htmlFor="category">Filter by Category: </label>
+      <select
+        id="category"
+        value={selectedCategory}
+        onChange={(e) => setSelectedCategory(e.target.value)}
+        style={{ marginLeft: "10px", padding: "5px" }}
+      >
+        <option value="All">All</option>
+        <option value="Stationery">Stationery</option>
+        <option value="Bags">Bags</option>
+        <option value="Electronics">Electronics</option>
+      </select>
+
+      {/* Product List */}
+      <ul style={{ marginTop: "20px", listStyleType: "none", padding: 0 }}>
+        {filteredProducts.length > 0 ? (
+          filteredProducts.map((product, index) => (
+            <li
+              key={index}
+              style={{
+                margin: "8px 0",
+                padding: "10px",
+                border: "1px solid #ccc",
+                borderRadius: "8px",
+                width: "300px",
+              }}
+            >
+              <strong>{product.name}</strong> - ₹{product.price} <br />
+              <small>Category: {product.category}</small>
+            </li>
+          ))
+        ) : (
+          <p>No products found.</p>
+        )}
+      </ul>
+    </div>
+  );
+};
+
+export default ProductList;
